@@ -271,7 +271,7 @@ export default function Home() {
             </p>
             <p>
               I&apos;ve held software engineering and data science roles at
-              Molex, AriesView, Austin Energy, and the Mitra Lab, and have built
+              Molex, AriesView, and the Mitra Lab, and have built
               projects spanning clinical decision support, mobile health, and
               subsurface modeling.
             </p>
@@ -317,12 +317,6 @@ export default function Home() {
                     <td>Software Engineer Intern</td>
                     <td>August 2025 – December 2025</td>
                     <td>Boston, MA</td>
-                  </tr>
-                  <tr>
-                    <td>Austin Energy</td>
-                    <td>Data Science Intern</td>
-                    <td>January 2025 – August 2025</td>
-                    <td>Austin, TX</td>
                   </tr>
                   <tr>
                     <td>Mitra Lab</td>
