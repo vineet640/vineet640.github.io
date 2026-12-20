@@ -11,7 +11,6 @@ const LINKS = {
   email: "mailto:vineetburugu@utexas.edu",
   github: "https://github.com/vineet640",
   linkedin: "https://linkedin.com/in/vineetburugu",
-  x: "https://x.com/v1neetb",
 };
 
 const EXPERIENCE = [
@@ -170,7 +169,6 @@ export default function Home() {
               </a>
               <Ext href={LINKS.github}>GitHub</Ext>
               <Ext href={LINKS.linkedin}>LinkedIn</Ext>
-              <Ext href={LINKS.x}>X</Ext>
             </div>
           </div>
         </div>
@@ -264,7 +262,6 @@ export default function Home() {
           <div className="footer-links">
             <Ext href={LINKS.github}>GitHub</Ext>
             <Ext href={LINKS.linkedin}>LinkedIn</Ext>
-            <Ext href={LINKS.x}>X</Ext>
           </div>
           <a href="#top" className="footer-top">
             Back to top ↑
