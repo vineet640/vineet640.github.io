@@ -148,7 +148,8 @@ export default function Home() {
         <div className="wrap topbar-row">
           <nav aria-label="Sections">
             <a href="#about">about</a>
-            <a href="#experience">work</a>
+            <a href="#experience">experience</a>
+            <a href="#education">education</a>
             <a href="#projects">projects</a>
             <a href="#contact">contact</a>
           </nav>
