@@ -1078,3 +1078,31 @@ a:hover {
   fill: var(--accent);
   transition: y 0.3s ease, height 0.3s ease;
 }
+
+/* Energy figure */
+.vz-actual {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+
+.vz-flag {
+  fill: var(--raised);
+  stroke: var(--hot);
+  stroke-width: 1.4;
+}
+
+.k-actual {
+  width: 14px;
+  height: 2px;
+  background: var(--fg);
+  opacity: 0.55;
+}
+
+.k-flag {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--hot);
+}

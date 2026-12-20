@@ -590,3 +590,127 @@ export function SeyfertViz() {
     </div>
   );
 }
+
+/* ---------- 5. Austin Energy: forecasts and anomaly flags ---------- */
+
+const HOURS = 168; // one week, hourly
+
+/* Typical building load: busy on weekday working hours, quiet at night and on weekends. */
+function baseLoad(t: number) {
+  const day = Math.floor(t / 24);
+  const hour = t % 24;
+  const weekday = day % 7 < 5;
+  const occupied = Math.max(0, Math.sin((Math.PI * (hour - 6)) / 13));
+  return 38 + (weekday ? 46 : 16) * occupied;
+}
+
+/* Hours where something unusual happened (HVAC left on overnight, a dip from an outage). */
+const EVENTS: Record<number, number> = { 26: 24, 27: 28, 28: 26, 75: -22, 122: 30, 123: 27, 150: 22 };
+
+function makeEnergy() {
+  const r = rng(21);
+  const actual: number[] = [];
+  const arima: number[] = [];
+  const transformer: number[] = [];
+  for (let t = 0; t < HOURS; t++) {
+    const truth = baseLoad(t) + r.normal(0, 1.5);
+    actual.push(truth + (EVENTS[t] ?? 0));
+    // ARIMA lags behind sharp changes and is noisier; the Transformer tracks the daily shape.
+    arima.push(baseLoad(t - 1.6) + r.normal(0, 3.2));
+    transformer.push(baseLoad(t) + r.normal(0, 1.1));
+  }
+  return { actual, arima, transformer };
+}
+
+export function EnergyViz() {
+  const data = useMemo(() => makeEnergy(), []);
+  const [model, setModel] = useState<"arima" | "transformer">("transformer");
+  const [threshold, setThreshold] = useState(14);
+
+  const pred = model === "arima" ? data.arima : data.transformer;
+  const flagged = data.actual
+    .map((a, i) => ({ i, a, off: a - pred[i] }))
+    .filter((p) => Math.abs(p.off) > threshold);
+  const normal = data.actual
+    .map((a, i) => ({ a, p: pred[i], i }))
+    .filter((d) => EVENTS[d.i] === undefined);
+  const mape = Math.round(
+    (normal.reduce((s, d) => s + Math.abs(d.a - d.p) / d.a, 0) / normal.length) * 1000,
+  ) / 10;
+
+  const W = 320,
+    H = 150,
+    L = 10,
+    T = 18,
+    PW = 300,
+    PH = 108;
+  const X = (i: number) => r2(L + (i / (HOURS - 1)) * PW);
+  const Y = (v: number) => r2(T + PH - ((v - 22) / 80) * PH);
+  const line = (vals: number[]) => vals.map((v, i) => `${i ? "L" : "M"}${X(i)},${Y(v)}`).join(" ");
+  const band =
+    pred.map((v, i) => `${i ? "L" : "M"}${X(i)},${Y(v + threshold)}`).join(" ") +
+    " " +
+    pred
+      .map((v, i) => `L${X(i)},${Y(v - threshold)}`)
+      .reverse()
+      .join(" ") +
+    " Z";
+
+  return (
+    <div className="vz-stack">
+      <div className="vz-row top">
+        <Segmented
+          label="Forecasting model"
+          value={model}
+          onChange={setModel}
+          options={[
+            { value: "arima", label: "ARIMA" },
+            { value: "transformer", label: "Transformer" },
+          ]}
+        />
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="vz-wide" role="img" aria-label="Energy use with forecast and flagged anomalies">
+        <text x={L} y="9" className="vz-axis">
+          Energy use, one building
+        </text>
+        <path d={band} className="vz-zone" />
+        <path d={line(pred)} className="vz-line" />
+        <path d={line(data.actual)} className="vz-actual" />
+        {flagged.map((f) => (
+          <circle key={f.i} cx={X(f.i)} cy={Y(f.a)} r="3" className="vz-flag" />
+        ))}
+        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, i) => (
+          <text key={d} x={X(i * 24 + 12)} y={H - 4} className="vz-axis" textAnchor="middle">
+            {d}
+          </text>
+        ))}
+      </svg>
+      <div className="vz-legend">
+        <span><i className="k-actual" /> actual use</span>
+        <span><i className="k-line" /> forecast</span>
+        <span><i className="k-zone" /> normal range</span>
+        <span><i className="k-flag" /> flagged anomaly</span>
+      </div>
+      <div className="vz-row">
+        <Slider
+          label="Anomaly threshold"
+          unit="kWh"
+          value={threshold}
+          min={6}
+          max={30}
+          onChange={setThreshold}
+        />
+        <div className="vz-stats compact">
+          <div>
+            <b>{mape}%</b>
+            <span>forecast error</span>
+          </div>
+          <div>
+            <b>{flagged.length}</b>
+            <span>anomalies flagged</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

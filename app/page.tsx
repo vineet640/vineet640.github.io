@@ -1,5 +1,6 @@
 import ThemeToggle from "./ThemeToggle";
 import {
+  EnergyViz,
   OilViz,
   ProjectFigure,
   SepsisViz,
@@ -26,12 +27,6 @@ const EXPERIENCE = [
     when: "Aug – Dec 2025",
     where: "Boston, MA",
   },
-  {
-    org: "Mitra Lab",
-    role: "Machine Learning Researcher",
-    when: "Jun 2023 – Mar 2024",
-    where: "Austin, TX",
-  },
 ];
 
 type Project = {
@@ -39,8 +34,8 @@ type Project = {
   title: string;
   kind: string;
   summary: string;
-  href: string;
-  linkLabel: string;
+  href?: string;
+  linkLabel?: string;
   viz: React.ReactNode;
   note: string;
 };
@@ -67,6 +62,15 @@ const PROJECTS: Project[] = [
     linkLabel: "Slide deck",
     viz: <TherapyViz />,
     note: "Demo data. Tap days in the parent app and the therapist dashboard updates in real time, the way Firestore syncs both sides.",
+  },
+  {
+    id: "austin-energy",
+    title: "Austin Energy Anomaly Detection",
+    kind: "Energy forecasting · 859 anomalies flagged",
+    summary:
+      "A system that forecasts electricity use across 200+ city buildings and flags unusual consumption on a daily dashboard for city staff.",
+    viz: <EnergyViz />,
+    note: "Illustrative week, not Austin Energy data. Switch models to compare forecast error, or move the threshold to see which hours get flagged.",
   },
   {
     id: "predicting-oil-using-mineral-data",
@@ -237,16 +241,16 @@ export default function Home() {
                   </span>
                   <p className="project-kind">{p.kind}</p>
                 </div>
-                <h3>
-                  <Ext href={p.href}>{p.title}</Ext>
-                </h3>
+                <h3>{p.href ? <Ext href={p.href}>{p.title}</Ext> : p.title}</h3>
                 <p className="project-summary">{p.summary}</p>
                 <ProjectFigure viz={p.viz} note={p.note} />
-                <Ext href={p.href}>
-                  <span className="project-link">
-                    {p.linkLabel} <span aria-hidden="true">→</span>
-                  </span>
-                </Ext>
+                {p.href && (
+                  <Ext href={p.href}>
+                    <span className="project-link">
+                      {p.linkLabel} <span aria-hidden="true">→</span>
+                    </span>
+                  </Ext>
+                )}
               </article>
             ))}
           </div>
