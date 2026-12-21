@@ -162,7 +162,7 @@ export default function Home() {
               Vineet Burugu
             </h1>
             <p className="lede">
-              I&apos;m a software engineer studying computer science and data
+              I&apos;m a software engineer studying data science and computer
               science. I build full-stack apps and the data systems behind
               them.
             </p>
