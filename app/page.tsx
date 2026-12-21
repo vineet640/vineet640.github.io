@@ -261,7 +261,7 @@ export default function Home() {
       <footer id="contact" className="wrap footer">
         <p className="footer-kicker">Contact</p>
         <a className="footer-email" href={LINKS.email}>
-          vineetburugu<span>@</span>utexas.edu
+          vineetburugu@utexas.edu
         </a>
         <div className="footer-row">
           <div className="footer-links">

@@ -473,10 +473,6 @@ a:hover {
   overflow-wrap: anywhere;
 }
 
-.footer-email span {
-  color: var(--accent);
-  font-style: italic;
-}
 
 .footer-row {
   display: flex;
