@@ -1,4 +1,3 @@
-import ThemeToggle from "./ThemeToggle";
 import {
   EnergyViz,
   OilViz,
@@ -153,7 +152,6 @@ export default function Home() {
             <a href="#projects">projects</a>
             <a href="#contact">contact</a>
           </nav>
-          <ThemeToggle />
         </div>
       </header>
 

@@ -14,11 +14,8 @@ const serif = Newsreader({
 export const metadata: Metadata = {
   title: "Vineet Burugu",
   description:
-    "Vineet Burugu, Data Science & Computer Science at UT Austin. Machine learning, data science and software engineering.",
+    "Vineet Burugu, Computer Science & Data Science at UT Austin. Machine learning, data science and software engineering.",
 };
-
-/* Applies a saved theme before first paint so there is no light/dark flash. */
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -31,9 +28,6 @@ export default function RootLayout({
       className={`${sans.variable} ${mono.variable} ${serif.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body>{children}</body>
     </html>
   );
